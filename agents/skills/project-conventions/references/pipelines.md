@@ -7,8 +7,14 @@ jobs or hardcoding a particular application's stack.
 
 ## Change selection
 
-Define separate outputs when the checks and published artifacts have different
-inputs. Avoid using one broad `app` flag for every kind of change.
+Define separate outputs for consumers with different inputs, while reusing
+selection when their policies agree. A simple development-image policy may publish
+every default-branch application/test change after validation and recover failed
+publishing by rerunning the original workflow. Accept redundant builds when that
+avoids registry lookups, historical state, or duplicated filter logic. Confirm this
+tradeoff rather than assuming runtime-only publishing is always required.
+
+The following matrix illustrates the narrower runtime-input-scoped policy:
 
 | Change | Application checks | Browser checks | Docs build | Publish runtime artifacts on default-branch push |
 | --- | --- | --- | --- | --- |
@@ -20,6 +26,11 @@ inputs. Avoid using one broad `app` flag for every kind of change.
 | Shared build/configuration/CI files | Select all affected jobs | As affected | As affected | Only when distribution inputs change |
 | Version tag | Yes | Yes | Yes | Publish tagged images and release assets after validation |
 | Manual validation | As requested, normally all | As requested | As requested | Never publish implicitly |
+
+With runtime-only selection, no-publish rows assume distribution inputs already
+match the published artifact. Pending application changes need recovery selection
+on a later push or a rerun of the original publishing workflow. Keep docs selection
+and the intentional branch-push E2E skip independent.
 
 The browser column applies to relevant PRs, release tags, and manual runs, which
 execute full E2E with screenshot comparisons. Ordinary default-branch pushes skip
@@ -50,8 +61,9 @@ Keep validation and publication prerequisites explicit:
 3. A final `ci-result` job runs with `always()`. It depends on detection and every
    validation job, fails for failures/cancellations, and accepts intentional skips.
 4. Application publishing depends directly on change detection and the applicable
-   application, browser, and shared-tooling checks, plus actual artifact changes
-   on a default-branch push. Do not depend on docs, Pages deployment, or an
+   application, browser, and shared-tooling checks, plus the agreed publication
+   policy on a default-branch push. Do not depend on
+   docs, Pages deployment, or an
    aggregate `ci-result` that includes them. A release tag independently selects
    full validation and publishing; docs failures still do not gate application
    artifacts. Pull requests only validate.
@@ -83,7 +95,7 @@ Use these tags for the application's published container image:
 
 | Trigger | Image tags | GitHub release |
 | --- | --- | --- |
-| Default-branch push affecting application artifacts | `dev` | None |
+| Default-branch push selected by the application/test or runtime-input policy | `dev` | None |
 | Stable release `v1.2.3` | `v1.2.3`, `v1.2`, `v1`, `latest` | Stable release with git-cliff notes and release assets |
 | Prerelease `v1.3.0-rc.1` | `v1.3.0-rc.1` only | Prerelease; never mark as latest |
 | Pull request, docs-only change, or ordinary manual validation | None | None |
@@ -97,8 +109,24 @@ publishing when its own prerequisites pass. Check this mixed outcome explicitly:
 an application push with passing application checks and failing docs still publishes;
 a subsequent docs-only fix does not publish an image. Do not publish application
 artifacts merely because docs validation or deployment ran.
-Manual publishing requires an explicitly requested publishing workflow, not a
-side effect of a validation dispatch.
+Prefer rerunning the original workflow for publishing recovery. Keep manual
+dispatches for validation; add publishing controls only when explicitly requested.
+
+For runtime-only filtering, compare against the actual published revision or a
+marker advanced only after successful publication. Neither the last push nor a
+green CI run proves publication succeeded. Missing or unresolvable metadata must
+select a validated rebuild or a clear failure, never silently skip required work.
+Prefer the simpler application/test policy if maintaining this state costs more
+than the redundant builds it avoids.
+
+Verify these recovery cases alongside the normal path/event matrix:
+
+- Failed validation followed by a test-only fix can publish the corrected application.
+- Failed, cancelled, or superseded publishing can be recovered by a later selected
+  push or a rerun of the original workflow, with required validation selected again.
+- Successful image publication with failed docs does not cause another image
+  publication for the subsequent docs-only fix.
+- Runtime-only policies also need a safe missing-publication-metadata case.
 
 Build supported architectures separately, then publish their combined manifest
 under the public tags only when every architecture succeeds. Do not race

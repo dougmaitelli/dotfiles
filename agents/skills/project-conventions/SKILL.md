@@ -96,10 +96,17 @@ lint, and umbrella check commands must not check docs-only sources indirectly.
 Run those docs checks in the existing documentation job, preserving full local
 checks and selecting docs CI when its shared tooling or dependencies change.
 
-Classify application, browser, docs, screenshots, and shared inputs independently
-from runtime artifact publishing. Docs, browser tests, and baselines alone must
-not publish application images. Follow the pipeline reference's path/event matrix;
-version tags select full validation even when the tagged commit changes only docs.
+Classify application, browser, docs, screenshots, and shared inputs according to
+their consumers. Prefer a simple development-image policy: publishing validated
+application and test changes can be cheaper to maintain than artifact-aware
+filtering. Keep docs-only and standalone baseline changes independent. Confirm
+the project's tradeoff before adding narrower publishing rules; do not add registry
+lookups or tracking state merely to avoid an occasional redundant build.
+Recover failed or cancelled publishing by rerunning the original workflow where
+possible. Keep manual dispatches for validation; add publishing controls only when
+explicitly requested. If runtime-only filtering is required, compare against
+the last successful publication, not the last push or green CI run. Follow the
+pipeline reference; version tags select full validation even for docs-only commits.
 
 Use git-cliff for release notes, following the pipeline reference. Preserve the
 existing artifact, prerelease, and checksum behavior when integrating it.
@@ -202,6 +209,9 @@ and manual-run cases using the table in the pipeline reference. Verify that all
 independent package lockfiles and Dependabot entries are covered.
 Also verify that an application push can publish when its checks pass and docs
 fail, while an application or browser failure or cancellation still blocks it.
+Also verify recovery after failed, cancelled, or superseded runs: a test-only fix
+or rerun of the original workflow must select the required checks and publish the
+intended revision. Validation-only manual runs must not publish implicitly.
 
 Verification does not automatically require new committed test scripts or a test
 framework. Use existing checks and temporary fixtures for small workflow changes.
