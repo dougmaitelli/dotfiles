@@ -8,6 +8,9 @@ if [ -e /opt/homebrew ]
   fish_add_path /opt/homebrew/bin
 end
 
+fish_add_path $HOME/.local/bin
+fish_add_path $HOME/.cargo/bin
+
 if type -q lsd
   alias ls "lsd"
 end

@@ -1,0 +1,53 @@
+version: 1
+standard:
+  features:
+    discussions: true
+    issues: true
+    projects: false
+    pullRequestCreationPolicy: all
+    pullRequests: true
+    wiki: false
+  funding:
+    file:
+      github: dougmaitelli
+      thanks_dev: dougmaitelli
+  labels:
+    accessibility:
+      color: f143ab
+      description: Barrier affecting people with disabilities
+    bug:
+      color: d73a4a
+      description: Something isn't working
+    dependencies:
+      color: 0366d6
+      description: Pull requests that update a dependency file
+    documentation:
+      color: 0075ca
+      description: Improvements or additions to documentation
+    duplicate:
+      color: cfd3d7
+      description: This issue or pull request already exists
+    enhancement:
+      color: a2eeef
+      description: New feature or request
+    good first issue:
+      color: 7057ff
+      description: Good for newcomers
+    help wanted:
+      color: '008672'
+      description: Extra attention is needed
+    invalid:
+      color: e4e669
+      description: This doesn't seem right
+    question:
+      color: d876e3
+      description: Further information is requested
+    wontfix:
+      color: ffffff
+      description: This will not be worked on
+  merge:
+    deleteBranchAfterMerge: true
+    mergeCommit: false
+    rebase: false
+    squash: true
+targets: [dougmaitelli/ada, dougmaitelli/SHITBot, dougmaitelli/OpScope, dougmaitelli/PVEState, dougmaitelli/CertVault, dougmaitelli/ghsync]
