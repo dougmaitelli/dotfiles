@@ -5,6 +5,7 @@
 - If a patch fails, re-read the affected lines, adjust context and whitespace, and retry with the native editing tool instead of a terminal script.
 
 # Commit Messages and Pull Requests
+- Use `master`, not `main`, as the default Git branch.
 - Use Conventional Commits for commit subjects and PR titles: `type(scope): description`. Scope is optional. Use concise, imperative descriptions.
 - Allowed types: `feat`, `fix`, `security`, `perf`, `refactor`, `build`, `docs`, `test`, `ci`, `chore`, `style`.
 - Mark breaking changes with `!` before the colon, including in PR titles.
