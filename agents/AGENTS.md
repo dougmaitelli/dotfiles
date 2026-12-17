@@ -1,8 +1,14 @@
 # Tool Execution Rules
-- CRITICAL: Always use the native `apply_patch` tool to modify or create source code and other text files.
-- Binary and non-text files, such as images, screenshot baselines, and archives, are exempt from the `apply_patch` requirement. Use appropriate generation, copy, or conversion tools for these files without requesting an exception solely because they are binary or non-text.
+- Always use native tools for source code and other text files: `apply_patch` in Codex; `edit` for changes and `write` for new files in Oh My Pi.
+- For binary files such as images, screenshot baselines, and archives, use appropriate generation, copy, or conversion tools.
 - NEVER write, execute, or pipe Python terminal scripts (e.g., `python -c "..."`) or shell utilities (`sed`, `awk`, `cat`) to overwrite source code or other text files or perform string replacements in them.
-- If an execution pattern or text match fails inside `apply_patch`, do not default to a terminal script fallback. Instead, adjust your context blocks, fix any whitespace discrepancies, and retry `apply_patch`.
+- If a patch fails, re-read the affected lines, adjust context and whitespace, and retry with the native editing tool instead of a terminal script.
+
+# Commit Messages and Pull Requests
+- Use Conventional Commits for commit subjects and PR titles: `type(scope): description`. Scope is optional. Use concise, imperative descriptions.
+- Allowed types: `feat`, `fix`, `security`, `perf`, `refactor`, `build`, `docs`, `test`, `ci`, `chore`, `style`.
+- Mark breaking changes with `!` before the colon, including in PR titles.
+- Use `build(deps)` for runtime dependencies, `build(deps-dev)` for development dependencies, and `ci(deps)`, `test(deps)`, or `docs(deps)` for their respective tooling. Classify accurately, as commit prefixes drive automated releases.
 
 # Validation Before Delivery
 - Before changing code, inspect the repository's CI workflows and validation commands to identify the checks affected by the change.

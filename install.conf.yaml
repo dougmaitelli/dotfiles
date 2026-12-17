@@ -1,29 +1,22 @@
+- defaults:
+    link:
+        create: true
+        relink: true
+
 - clean: ['~']
 
 - link:
     ~/.gitconfig: gitconfig
 
-    ~/.config/fish/config.fish:
-        path: config/fish/config.fish
-        create: true
-    ~/.config/fish/functions/fish_greeting.fish:
-        path: config/fish/functions/fish_greeting.fish
-        create: true
+    ~/.config/fish/config.fish: config/fish/config.fish
+    ~/.config/fish/functions/fish_greeting.fish: config/fish/functions/fish_greeting.fish
 
     ~/.config/starship.toml: config/starship.toml
 
-    ~/.config/nvim/init.lua:
-        path: config/nvim/init.lua
-        create: true
-    ~/.config/opencode/opencode.json:
-        path: config/opencode/opencode.json
-        create: true
-    ~/.codex/AGENTS.md:
-        path: codex/AGENTS.md
-        create: true
-    ~/.agents/skills:
-        path: agents/skills
-        create: true
+    ~/.config/nvim/init.lua: config/nvim/init.lua
+    ~/.codex/AGENTS.md: agents/AGENTS.md
+    ~/.omp/agent/AGENTS.md: agents/AGENTS.md
+    ~/.agents/skills: agents/skills
 
     ~/.config/background:
         if: '[ `uname` = Linux ]'
@@ -31,28 +24,19 @@
     ~/.config/hypr:
         if: '[ `uname` = Linux ]'
         path: config/hypr/
-        create: true
     ~/.config/waybar:
         if: '[ `uname` = Linux ]'
         path: config/waybar/
-        create: true
     ~/.config/kitty:
         if: '[ `uname` = Linux ]'
         path: config/kitty/
-        create: true
-    ~/.config/ghostty:
-        path: config/ghostty/
-        create: true
+    ~/.config/ghostty: config/ghostty
     ~/.config/mako:
         if: '[ `uname` = Linux ]'
         path: config/mako/
-        create: true
-    
     ~/.config/rofi:
         if: '[ `uname` = Linux ]'
         path: config/rofi/
-        create: true
     ~/.local/share/rofi:
         if: '[ `uname` = Linux ]'
         path: local/share/rofi/
-        create: true
